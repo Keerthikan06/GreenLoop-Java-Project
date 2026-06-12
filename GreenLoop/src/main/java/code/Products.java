@@ -15,28 +15,24 @@ import javax.swing.JOptionPane;
  * @author workspace2
  */
 public class Products {
+   
     
- 
     private int productId;
     private String name;
     private String type;
     private float price;
     private int quantityOnHand;
+    private String eco_rating;
 
-    // Default Constructor
-    public Products() {}
-
-    // Main Constructor used by your button
-    public Products(String name, String type, float price, int quantityOnHand) {
+    // FIXED CONSTRUCTOR: Matches parameters cleanly with correct data types
+    public Products(String name, String type, float price, int quantityOnHand, String eco_rating) {
         this.name = name;
         this.type = type;
         this.price = price;
         this.quantityOnHand = quantityOnHand;
+        this.eco_rating = eco_rating; // This will hold your "⭐⭐⭐" string safely
     }
 
-    /**
-     * Internal boolean method to search if the product name already exists
-     */
     private boolean checkProductExists() {
         boolean exists = false;
         String query = "SELECT * FROM products WHERE name = ?";
@@ -56,12 +52,7 @@ public class Products {
         return exists;
     }
 
-    /**
-     * Core control method called by your button.
-     * It checks if the product exists, and adds it if it doesn't.
-     */
     public boolean checkAndAddProduct(JFrame parentFrame) {
-        // 1. Search the database first
         if (checkProductExists()) {
             JOptionPane.showMessageDialog(parentFrame, 
                 "Product '" + this.name + "' already exists in the database!", 
@@ -69,8 +60,8 @@ public class Products {
             return false; 
         }
 
-        // 2. If it doesn't exist, execute the INSERT INTO statement
-        String insertQuery = "INSERT INTO products (name, type, price, quantity_on_hand) VALUES (?, ?, ?, ?)";
+        // FIXED SQL query and parameter indices matching your exact table structure
+        String insertQuery = "INSERT INTO products (name, type, price, quantity_on_hand, eco_rating) VALUES (?, ?, ?, ?, ?)";
         
         try (Connection con = DBConnect.getConnection();
              PreparedStatement pst = con.prepareStatement(insertQuery)) {
@@ -79,6 +70,7 @@ public class Products {
             pst.setString(2, this.type);
             pst.setFloat(3, this.price);
             pst.setInt(4, this.quantityOnHand);
+            pst.setString(5, this.eco_rating); // Star emojis fit fine in your utf8mb4 VARCHAR(158)
             
             int rows = pst.executeUpdate();
             if (rows > 0) {
@@ -97,6 +89,7 @@ public class Products {
         return false;
     }
 
+ 
 }
     
 

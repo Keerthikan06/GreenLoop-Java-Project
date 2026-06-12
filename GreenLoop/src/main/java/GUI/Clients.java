@@ -4,6 +4,7 @@
  */
 package GUI;
 
+import code.DBConnect;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
@@ -38,7 +39,6 @@ public class Clients extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -53,9 +53,26 @@ public class Clients extends javax.swing.JFrame {
         jButton7 = new javax.swing.JButton();
         jButton8 = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
+        jComboBox2 = new javax.swing.JComboBox<>();
+        jButton11 = new javax.swing.JButton();
+        jButton12 = new javax.swing.JButton();
+        jButton10 = new javax.swing.JButton();
+        jButton9 = new javax.swing.JButton();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        ce_address = new javax.swing.JTextField();
+        ce_phone = new javax.swing.JTextField();
+        ce_email = new javax.swing.JTextField();
+        ce_contact = new javax.swing.JTextField();
+        ce_name = new javax.swing.JTextField();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jButton6 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -78,10 +95,6 @@ public class Clients extends javax.swing.JFrame {
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton5.setText("Orders ");
         jButton5.addActionListener(this::jButton5ActionPerformed);
-
-        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton6.setText("Order Items ");
-        jButton6.addActionListener(this::jButton6ActionPerformed);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setText("Clients");
@@ -124,50 +137,50 @@ public class Clients extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(600, 600, 600)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(80, 80, 80)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(90, 90, 90)
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(40, 40, 40)
-                .addComponent(c_business_name, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(80, 80, 80)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(90, 90, 90)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(c_contact_name, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(c_email, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(80, 80, 80)
-                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(80, 80, 80)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(70, 70, 70)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(c_phone, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(c_address, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(80, 80, 80)
-                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(370, 370, 370)
-                .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(20, 20, 20)
-                .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(80, 80, 80)
-                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(80, 80, 80)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(600, 600, 600)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(90, 90, 90)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(40, 40, 40)
+                        .addComponent(c_business_name, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(90, 90, 90)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(30, 30, 30)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(c_contact_name, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(c_email, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(80, 80, 80)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(70, 70, 70)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(c_phone, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(c_address, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(370, 370, 370)
+                        .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(20, 20, 20)
+                        .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(193, 193, 193))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -215,54 +228,183 @@ public class Clients extends javax.swing.JFrame {
                         .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
+                .addGap(110, 110, 110)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         jTabbedPane1.addTab("Main", jPanel1);
 
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "--- Select Agent ---" }));
+
+        jButton11.setText("Run");
+        jButton11.addActionListener(this::jButton11ActionPerformed);
+
+        jButton12.setText("Refresh");
+        jButton12.addActionListener(this::jButton12ActionPerformed);
+
+        jButton10.setText("Delte");
+        jButton10.addActionListener(this::jButton10ActionPerformed);
+
+        jButton9.setText("Update");
+        jButton9.addActionListener(this::jButton9ActionPerformed);
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
+        jLabel8.setText("Business Name");
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
+        jLabel9.setText("Contact Name");
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
+        jLabel10.setText("Email");
+
+        ce_address.addActionListener(this::ce_addressActionPerformed);
+
+        ce_phone.addActionListener(this::ce_phoneActionPerformed);
+
+        ce_email.addActionListener(this::ce_emailActionPerformed);
+
+        ce_contact.addActionListener(this::ce_contactActionPerformed);
+
+        ce_name.addActionListener(this::ce_nameActionPerformed);
+
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
+        jLabel11.setText("Address");
+
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
+        jLabel12.setText("Phone");
+
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
+        jLabel13.setText("Business Name");
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1073, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addContainerGap(172, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButton10, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(348, 348, 348))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(30, 30, 30)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(ce_contact, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(ce_email, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(70, 70, 70)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(ce_phone, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(ce_address, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(40, 40, 40)
+                                .addComponent(ce_name, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(26, 26, 26)))
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(216, 216, 216))))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 621, Short.MAX_VALUE)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(93, 93, 93)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(38, 38, 38)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(ce_name, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(4, 4, 4)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(ce_contact, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(ce_email, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(10, 10, 10)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(ce_phone, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(ce_address, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton10, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(155, 155, 155))
         );
 
         jTabbedPane1.addTab("Edit", jPanel3);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "C_ID", "c_business_name", "c_contact_name", "c_email", "c_phone", "c_address"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
+
+        jButton6.setText("Get All Data");
+        jButton6.addActionListener(this::jButton6ActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(336, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(285, 285, 285))
+                .addContainerGap(24, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 746, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(51, 51, 51)
+                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(126, 126, 126))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(137, 137, 137)
+                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(188, Short.MAX_VALUE))
         );
 
@@ -336,17 +478,6 @@ public class Clients extends javax.swing.JFrame {
     this.dispose();
     }//GEN-LAST:event_jButton5ActionPerformed
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-         // 1. Create an instance of products =====================================================================================
-    OrderItems nextScreen = new OrderItems(); 
-    
-    // 2. Make HomeScreen_1 appear on the screen
-    nextScreen.setVisible(true);
-    
-    // 3. Close the current screen====================================================================================================
-    this.dispose();
-    }//GEN-LAST:event_jButton6ActionPerformed
-
     private void c_business_nameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_c_business_nameActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_c_business_nameActionPerformed
@@ -416,13 +547,338 @@ public class Clients extends javax.swing.JFrame {
     if (saved) {
         // 6. Clear form fields on success
         c_business_name.setText("");
-        c_contact_name.setText("");
+        c_business_name.setText("");
         c_email.setText("");
         c_phone.setText("");
         c_address.setText("");
     }
 
     }//GEN-LAST:event_jButton8ActionPerformed
+
+    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+                                                                                        
+    // --- STEP 1: LOAD THE CLIENT BUSINESS NAMES INTO THE COMBO BOX ---
+    jComboBox2.removeAllItems();
+    
+    // Clients டேபிளில் இருந்து வணிகப் பெயரை (Business Name) அகரவரிசையில் (Alphabetical Order) எடுக்கிறது
+    String loadNamesQuery = "SELECT c_business_name FROM clients ORDER BY c_business_name ASC";
+    boolean hasData = false;
+    
+    try (java.sql.Connection con = DBConnect.getConnection();
+         java.sql.PreparedStatement pstNames = con.prepareStatement(loadNamesQuery);
+         java.sql.ResultSet rsNames = pstNames.executeQuery()) {
+        
+        while (rsNames.next()) {
+            jComboBox2.addItem(rsNames.getString("c_business_name"));
+            hasData = true;
+            
+            // Text fields-ஐ ரீசெட் செய்கிறது (உங்கள் GUI Variable பெயர்களுக்கு ஏற்ப மாற்றிக்கொள்ளவும்)
+            c_business_name.setText("");
+            c_business_name.setText("");
+            ce_email.setText("");
+            ce_phone.setText("");
+            ce_address.setText("");
+        }
+        
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Error loading client names: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return; // குறியீடு இயக்குவதை இத்துடன் நிறுத்துகிறது
+    }
+               
+
+    }//GEN-LAST:event_jButton11ActionPerformed
+
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+                                          
+    // 1. Check if a business name is actually selected in your ComboBox right now
+    if (jComboBox2.getSelectedItem() != null) {
+
+        String currentComboBoxName = jComboBox2.getSelectedItem().toString().trim();
+
+        // Validation: If it's empty, warn the user and stop
+        if (currentComboBoxName.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a client business name from the dropdown list first.", "Selection Empty", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // 2. EXTRA SQL QUERY: Fetch all client details matching the current combo box business name
+        String query = "SELECT * FROM clients WHERE c_business_name = ?";
+
+        try (java.sql.Connection con = DBConnect.getConnection();
+             java.sql.PreparedStatement pst = con.prepareStatement(query)) {
+
+            pst.setString(1, currentComboBoxName);
+
+            try (java.sql.ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    // 3. Fill all your variables and panels dynamically!
+                    // டேட்டாபேஸ் நெடுவரிசை (Column) பெயர்கள் மற்றும் GUI வேரியபிள் பெயர்கள் மாற்றப்பட்டுள்ளன
+                    ce_name.setText(rs.getString("c_business_name"));
+                    ce_contact.setText(rs.getString("c_contact_name"));
+                    ce_email.setText(rs.getString("c_email"));
+                    ce_phone.setText(rs.getString("c_phone"));
+                    ce_address.setText(rs.getString("c_address"));
+
+                    // உங்கள் clients டேபிளில் c_status இருந்தால் இந்த வரியை பயன்படுத்தலாம் (இல்லையெனில் இதை நீக்கிவிடலாம்)
+                    // cl_status.setSelectedItem(rs.getString("c_status"));
+
+                    // Optional success indicator in console
+                    System.out.println("Client details refreshed for: " + currentComboBoxName);
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Client details not found in the database.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                }
+            }
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Database Error: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(this, "The ComboBox list is empty! Load the client names first.", "Warning", javax.swing.JOptionPane.WARNING_MESSAGE);
+    }
+
+    }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
+
+                                                  
+
+    // 1. Check if a business name is actually selected in your ComboBox right now
+    if (jComboBox2.getSelectedItem() == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a client from the combo box list first.", "Selection Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    // Get the business name currently highlighted in the dropdown
+    String comboBoxName = jComboBox2.getSelectedItem().toString().trim();
+
+    if (comboBoxName.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Invalid selection name.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // 2. Safety Check: Ask the user to confirm they actually want to delete it
+    int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+        "Are you sure you want to permanently delete '" + comboBoxName + "'?",
+        "Confirm Deletion",
+        javax.swing.JOptionPane.YES_NO_OPTION,
+        javax.swing.JOptionPane.WARNING_MESSAGE);
+
+    if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+        return; // Stop right here if they click 'No'
+    }
+
+    // 3. DATABASE QUERIES (Get Client ID first, then Delete)
+    int dbId = -1;
+    String idQuery = "SELECT c_id FROM clients WHERE c_business_name = ?";
+    String deleteQuery = "DELETE FROM clients WHERE c_id = ?";
+
+    try (java.sql.Connection con = DBConnect.getConnection()) {
+
+        // --- Sub-Step A: Find the c_id using the ComboBox business name ---
+        try (java.sql.PreparedStatement pstId = con.prepareStatement(idQuery)) {
+            pstId.setString(1, comboBoxName);
+            try (java.sql.ResultSet rs = pstId.executeQuery()) {
+                if (rs.next()) {
+                    dbId = rs.getInt("c_id");
+                }
+            }
+        }
+
+        // If the ID wasn't found in your table, stop execution
+        if (dbId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Could not find this client's ID record in the database.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // --- Sub-Step B: Execute the DELETE query matching that ID ---
+        try (java.sql.PreparedStatement pstDelete = con.prepareStatement(deleteQuery)) {
+            pstDelete.setInt(1, dbId); // Targets the exact c_id row
+
+            int rowsAffected = pstDelete.executeUpdate();
+
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Client deleted successfully!", "Deleted", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+                // 4. Clear all text panels and reset fields
+                ce_name.setText("");
+                ce_contact.setText("");
+                ce_email.setText("");
+                ce_phone.setText("");
+                ce_address.setText("");
+
+                // 5. Remove the deleted name from the current combo box list view instantly
+                jComboBox2.removeItem(comboBoxName);
+
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Deletion failed. The record might have already been removed.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        }
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Database Error during deletion: " + e.getMessage(), "SQL Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    
+    }
+    }//GEN-LAST:event_jButton10ActionPerformed
+
+    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+       
+                                                  
+    // run button combo box call the business name with get the id from database and update
+
+    // 1. Check if a business name is actually selected in the ComboBox
+    if (jComboBox2.getSelectedItem() == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a client from the combo box list first.", "Selection Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    // Get the name selected in the dropdown to find the matching row ID
+    String comboBoxName = jComboBox2.getSelectedItem().toString().trim();
+
+    if (comboBoxName.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Invalid selection name.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // 2. Extract input values from your form fields
+    String updatedBusinessName = ce_name.getText().trim();
+    String updatedContactName  = ce_contact.getText().trim();
+    String updatedEmail        = ce_email.getText().trim();
+    String updatedPhone        = ce_phone.getText().trim();
+    String updatedAddress      = ce_address.getText().trim();
+
+    // 3. VALIDATION CHECKS
+    if (updatedBusinessName.isEmpty() || updatedContactName.isEmpty() || updatedEmail.isEmpty() || updatedPhone.isEmpty() || updatedAddress.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "All fields are required for an update!", "Validation Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    if (!updatedEmail.contains("@") || !updatedEmail.contains(".")) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid Email address.", "Validation Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    if (updatedPhone.length() < 9 || updatedPhone.length() > 15) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid phone number.", "Validation Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // 4. DATABASE QUERIES (Get ID first, then Update)
+    int dbId = -1;
+    String idQuery = "SELECT c_id FROM clients WHERE c_business_name = ?";
+    String updateQuery = "UPDATE clients SET c_business_name = ?, c_contact_name = ?, c_email = ?, c_phone = ?, c_address = ? WHERE c_id = ?";
+
+    try (java.sql.Connection con = DBConnect.getConnection()) {
+
+        // --- Sub-Step A: Fetch the c_id using the original ComboBox name ---
+        try (java.sql.PreparedStatement pstId = con.prepareStatement(idQuery)) {
+            pstId.setString(1, comboBoxName);
+            try (java.sql.ResultSet rs = pstId.executeQuery()) {
+                if (rs.next()) {
+                    dbId = rs.getInt("c_id");
+                }
+            }
+        }
+
+        // If the ID wasn't found, stop execution
+        if (dbId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Could not locate the selected client ID in the database.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // --- Sub-Step B: Execute the Update using that fetched ID ---
+        try (java.sql.PreparedStatement pstUpdate = con.prepareStatement(updateQuery)) {
+            pstUpdate.setString(1, updatedBusinessName);
+            pstUpdate.setString(2, updatedContactName);
+            pstUpdate.setString(3, updatedEmail);
+            pstUpdate.setString(4, updatedPhone);
+            pstUpdate.setString(5, updatedAddress);
+            pstUpdate.setInt(6, dbId); // Updates the exact record matching the ID
+
+            int rowsAffected = pstUpdate.executeUpdate();
+
+            if (rowsAffected > 0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Client details updated successfully!", "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+                // 5. Clear all form fields on success
+                ce_name.setText("");
+                ce_contact.setText("");
+                ce_email.setText("");
+                ce_phone.setText("");
+                ce_address.setText("");
+
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Update failed. No changes were applied.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        }
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Database Error during update: " + e.getMessage(), "SQL Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+
+    }//GEN-LAST:event_jButton9ActionPerformed
+
+    private void ce_addressActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ce_addressActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ce_addressActionPerformed
+
+    private void ce_phoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ce_phoneActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ce_phoneActionPerformed
+
+    private void ce_emailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ce_emailActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ce_emailActionPerformed
+
+    private void ce_contactActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ce_contactActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ce_contactActionPerformed
+
+    private void ce_nameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ce_nameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ce_nameActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+                                                        
+    
+    // 1. Get the table model from your JTable and clear any existing rows
+    javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) jTable1.getModel();
+    model.setRowCount(0); 
+
+    // 2. SQL Query to pull all rows from your clients table
+    String query = "SELECT * FROM clients";
+
+    try (java.sql.Connection con = DBConnect.getConnection();
+         java.sql.PreparedStatement pst = con.prepareStatement(query);
+         java.sql.ResultSet rs = pst.executeQuery()) {
+
+        // 3. Loop through the database results row by row
+        while (rs.next()) {
+            int cId = rs.getInt("c_id");
+            String bName = rs.getString("c_business_name");
+            String cName = rs.getString("c_contact_name");
+            String email = rs.getString("c_email");
+            String phone = rs.getString("c_phone");
+            String address = rs.getString("c_address");
+
+            // 4. Create the array matching your JTable column sequence
+            Object[] rowData = { cId, bName, cName, email, phone, address };
+            
+            // Add the row to your table
+            model.addRow(rowData);
+        }
+
+        System.out.println("Client data loaded successfully.");
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, 
+            "Error loading client data: " + e.getMessage(), 
+            "Database Error", 
+            javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+    }//GEN-LAST:event_jButton6ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -455,7 +911,15 @@ public class Clients extends javax.swing.JFrame {
     private javax.swing.JTextField c_contact_name;
     private javax.swing.JTextField c_email;
     private javax.swing.JTextField c_phone;
+    private javax.swing.JTextField ce_address;
+    private javax.swing.JTextField ce_contact;
+    private javax.swing.JTextField ce_email;
+    private javax.swing.JTextField ce_name;
+    private javax.swing.JTextField ce_phone;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton10;
+    private javax.swing.JButton jButton11;
+    private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -463,12 +927,20 @@ public class Clients extends javax.swing.JFrame {
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
     private javax.swing.JButton jButton8;
+    private javax.swing.JButton jButton9;
+    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

@@ -4,6 +4,8 @@
  */
 package GUI;
 
+import code.DBConnect;
+
 /**
  *
  * @author workspace2
@@ -34,7 +36,14 @@ public class DashBoard extends javax.swing.JFrame {
         Clients = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        report = new javax.swing.JLabel();
+        jButton3 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -44,37 +53,65 @@ public class DashBoard extends javax.swing.JFrame {
         jButton1.setText("Inventory Logs ");
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel1.add(jButton1);
-        jButton1.setBounds(680, 310, 170, 50);
+        jButton1.setBounds(20, 430, 170, 50);
 
         Products.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Products.setText("Products");
         Products.addActionListener(this::ProductsActionPerformed);
         jPanel1.add(Products);
-        Products.setBounds(200, 210, 170, 50);
+        Products.setBounds(20, 40, 170, 50);
 
         Clients.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Clients.setText("Clients ");
         Clients.addActionListener(this::ClientsActionPerformed);
         jPanel1.add(Clients);
-        Clients.setBounds(430, 210, 170, 50);
+        Clients.setBounds(-20, 240, 170, 50);
 
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton4.setText("Delivery Agents ");
         jButton4.addActionListener(this::jButton4ActionPerformed);
         jPanel1.add(jButton4);
-        jButton4.setBounds(670, 210, 180, 50);
+        jButton4.setBounds(20, 360, 180, 50);
 
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton5.setText("Orders ");
         jButton5.addActionListener(this::jButton5ActionPerformed);
         jPanel1.add(jButton5);
-        jButton5.setBounds(200, 310, 170, 50);
+        jButton5.setBounds(40, 150, 170, 50);
 
-        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton6.setText("Order Items ");
-        jButton6.addActionListener(this::jButton6ActionPerformed);
-        jPanel1.add(jButton6);
-        jButton6.setBounds(430, 310, 170, 50);
+        jButton2.setText("POP");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+        jPanel1.add(jButton2);
+        jButton2.setBounds(20, 520, 150, 60);
+
+        report.setText("jLabel1");
+        jPanel1.add(report);
+        report.setBounds(350, 30, 670, 570);
+
+        jButton3.setText("pop in");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        jPanel1.add(jButton3);
+        jButton3.setBounds(200, 490, 120, 70);
+
+        jLabel1.setText("Products");
+        jPanel1.add(jLabel1);
+        jLabel1.setBounds(230, 30, 80, 40);
+
+        jLabel2.setText("Clienbts");
+        jPanel1.add(jLabel2);
+        jLabel2.setBounds(230, 90, 60, 30);
+
+        jLabel3.setText("Orders");
+        jPanel1.add(jLabel3);
+        jLabel3.setBounds(220, 166, 70, 20);
+
+        jLabel4.setText("delivery_agents");
+        jPanel1.add(jLabel4);
+        jLabel4.setBounds(220, 210, 110, 30);
+
+        jLabel5.setText("Revenue");
+        jPanel1.add(jLabel5);
+        jLabel5.setBounds(210, 270, 70, 20);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -155,16 +192,233 @@ public class DashBoard extends javax.swing.JFrame {
     this.dispose();
     }//GEN-LAST:event_jButton5ActionPerformed
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        // 1. Create an instance of products =====================================================================================
-    OrderItems nextScreen = new OrderItems(); 
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+                                                            
     
-    // 2. Make HomeScreen_1 appear on the screen
-    nextScreen.setVisible(true);
+    StringBuilder report = new StringBuilder();
+    report.append("=========================================\n");
+    report.append("     MONTHLY SALES & INVENTORY REPORT    \n");
+    report.append("=========================================\n\n");
+
+    // 1. Queries to calculate revenue and track critical low stock bounds
+    String revenueQuery = "SELECT SUM(total_price) AS total_revenue, COUNT(order_id) AS total_orders FROM order_card";
+    String topProductQuery = "SELECT name, price, quantity_on_hand FROM products ORDER BY quantity_on_hand ASC";
     
-    // 3. Close the current screen====================================================================================================
-    this.dispose();
-    }//GEN-LAST:event_jButton6ActionPerformed
+    try (java.sql.Connection con = DBConnect.getConnection()) {
+        
+        // --- SECTION A: REVENUE SUMMARY ---
+        try (java.sql.PreparedStatement pstRev = con.prepareStatement(revenueQuery);
+             java.sql.ResultSet rsRev = pstRev.executeQuery()) {
+            
+            if (rsRev.next()) {
+                float revenue = rsRev.getFloat("total_revenue");
+                int ordersCount = rsRev.getInt("total_orders");
+                
+                report.append("--- REVENUE SUMMARY ---\n");
+                report.append(String.format("Gross Revenue: $%.2f\n", revenue));
+                report.append("Total Processed Orders: ").append(ordersCount).append("\n\n");
+            }
+        }
+
+        // --- SECTION B: INVENTORY ALERTS & LOW STOCK TRACKING ---
+        report.append("--- INVENTORY STOCK HEALTH & ALERTS ---\n");
+        report.append(String.format("%-25s %-10s %-12s\n", "Product Name", "Price", "Stock Left"));
+        report.append("-------------------------------------------------\n");
+
+        int lowStockThreshold = 5; // Alert flag limit if an item drops to 5 or lower items left
+        boolean alertsFound = false;
+        StringBuilder stockAlerts = new StringBuilder();
+
+        try (java.sql.PreparedStatement pstProd = con.prepareStatement(topProductQuery);
+             java.sql.ResultSet rsProd = pstProd.executeQuery()) {
+            
+            while (rsProd.next()) {
+                String name = rsProd.getString("name");
+                float price = rsProd.getFloat("price");
+                int stock = rsProd.getInt("quantity_on_hand");
+                
+                // Add product listing log entry row
+                report.append(String.format("%-25s $%-9.2f %-12d\n", name, price, stock));
+                
+                // If inventory balances plunge below threshold boundary rules, generate warning strings
+                if (stock <= lowStockThreshold) {
+                    stockAlerts.append("⚠️ LOW STOCK ALERT: ").append(name)
+                               .append(" only has ").append(stock).append(" units remaining!\n");
+                    alertsFound = true;
+                }
+            }
+        }
+        
+        // Append alerts block section if warning counts register
+        if (alertsFound) {
+            report.append("\n!!! CRITICAL SYSTEM WARNINGS !!!\n");
+            report.append(stockAlerts);
+        } else {
+            report.append("\n✅ All product inventories are healthy and within safe margins.\n");
+        }
+
+        report.append("=========================================");
+
+        // 2. Display the generated structural report in a large scrollable Text Area pop-up
+        javax.swing.JTextArea textArea = new javax.swing.JTextArea(report.toString());
+        textArea.setFont(new java.awt.Font("Courier New", java.awt.Font.PLAIN, 12)); // Keeps column spacing neat
+        textArea.setEditable(false);
+        
+        javax.swing.JScrollPane scrollPane = new javax.swing.JScrollPane(textArea);
+        scrollPane.setPreferredSize(new java.awt.Dimension(450, 400));
+        
+        javax.swing.JOptionPane.showMessageDialog(this, scrollPane, "System Generated Business Report", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Failed to compile financial report metrics: " + e.getMessage(), "Reporting Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+                                                        
+    
+    // We use HTML formatting so the JLabel can render multiple lines and styled tables
+    StringBuilder htmlReport = new StringBuilder();
+    htmlReport.append("<html>");
+    htmlReport.append("<div style='font-family: Arial, sans-serif; padding: 10px; color: #333333;'>");
+    htmlReport.append("<h2 style='margin-bottom: 5px; color: #2E7D32;'>Monthly Sales & Inventory Report</h2>");
+    htmlReport.append("<hr/>");
+
+    String revenueQuery = "SELECT SUM(total_price) AS total_revenue, COUNT(order_id) AS total_orders FROM order_card";
+    String topProductQuery = "SELECT name, price, quantity_on_hand FROM products ORDER BY quantity_on_hand ASC";
+    
+    try (java.sql.Connection con = DBConnect.getConnection()) {
+        
+        // --- SECTION A: REVENUE SUMMARY ---
+        try (java.sql.PreparedStatement pstRev = con.prepareStatement(revenueQuery);
+             java.sql.ResultSet rsRev = pstRev.executeQuery()) {
+            
+            if (rsRev.next()) {
+                float revenue = rsRev.getFloat("total_revenue");
+                int ordersCount = rsRev.getInt("total_orders");
+                
+                htmlReport.append("<p style='font-size: 13px;'>");
+                htmlReport.append("<b>Gross Revenue:</b> <span style='color: #2E7D32; font-weight: bold;'>Rs ").append(String.format("%.2f", revenue)).append("</span><br/>");
+                htmlReport.append("<b>Total Processed Orders:</b> ").append(ordersCount);
+                htmlReport.append("</p>");
+                 jLabel5.setText(String.valueOf(revenue));     
+            }
+        }
+
+        // --- SECTION B: INVENTORY STOCK HEALTH ---
+        htmlReport.append("<h4 style='margin-top: 15px; margin-bottom: 5px; color: #1565C0;'>Inventory Stock Health</h4>");
+        htmlReport.append("<table border='0' cellpadding='4' cellspacing='0' style='width: 100%; font-size: 12px;'>");
+        htmlReport.append("<tr style='background-color: #f2f2f2; font-weight: bold;'>");
+        htmlReport.append("<td style='width: 180px;'>Product Name</td><td>Price</td><td>Stock Left</td>");
+        htmlReport.append("</tr>");
+
+        int lowStockThreshold = 5; 
+        boolean alertsFound = false;
+        StringBuilder stockAlerts = new StringBuilder();
+
+        try (java.sql.PreparedStatement pstProd = con.prepareStatement(topProductQuery);
+             java.sql.ResultSet rsProd = pstProd.executeQuery()) {
+            
+            while (rsProd.next()) {
+                String name = rsProd.getString("name");
+                float price = rsProd.getFloat("price");
+                int stock = rsProd.getInt("quantity_on_hand");
+                
+                htmlReport.append("<tr>");
+                htmlReport.append("<td>").append(name).append("</td>");
+                htmlReport.append("<td>Rs ").append(String.format("%.2f", price)).append("</td>");
+                
+                // Highlight low stock numbers in bold red
+                if (stock <= lowStockThreshold) {
+                    htmlReport.append("<td style='color: red; font-weight: bold;'>").append(stock).append(" (Low)</td>");
+                    stockAlerts.append("<li>⚠️ <b>").append(name).append("</b> has only ").append(stock).append(" left!</li>");
+                    alertsFound = true;
+                } else {
+                    htmlReport.append("<td style='color: green;'>").append(stock).append("</td>");
+                }
+                htmlReport.append("</tr>");
+            }
+        }
+        htmlReport.append("</table>");
+        
+        // --- SECTION C: LOW STOCK CRITICAL ALERTS ---
+        if (alertsFound) {
+            htmlReport.append("<h4 style='color: #C62828; margin-top: 15px; margin-bottom: 5px;'>Critical System Warnings</h4>");
+            htmlReport.append("<ul style='margin-top: 0px; padding-left: 20px; font-size: 12px; color: #C62828;'>");
+            htmlReport.append(stockAlerts);
+            htmlReport.append("</ul>");
+        } else {
+            htmlReport.append("<p style='font-size: 12px; color: green; margin-top: 10px;'><b>✅ All product inventories are healthy.</b></p>");
+        }
+
+        htmlReport.append("</div></html>");
+
+        // 2. SEND THE ENTIRE FORMATTED HTML TO YOUR LABEL
+        report.setText(htmlReport.toString());
+
+    } catch (Exception e) {
+        report.setText("<html><font color='red'><b>Error generating report:</b> " + e.getMessage() + "</font></html>");
+    }
+    
+    
+                                                 
+    
+    // 1. Write SQL count queries for each of your 4 tables
+    String queryProducts = "SELECT COUNT(*) AS total FROM products";
+    String queryClients = "SELECT COUNT(*) AS total FROM clients";
+    String queryOrders = "SELECT COUNT(*) AS total FROM order_card";
+    String queryAgents = "SELECT COUNT(*) AS total FROM delivery_agents";
+
+    try (java.sql.Connection con = DBConnect.getConnection()) {
+        
+        // --- COUNT PRODUCTS (jLabel1) ---
+        try (java.sql.PreparedStatement pst = con.prepareStatement(queryProducts);
+             java.sql.ResultSet rs = pst.executeQuery()) {
+            if (rs.next()) {
+                int count = rs.getInt("total");
+                jLabel1.setText(String.valueOf(count));
+            }
+        }
+
+        // --- COUNT CLIENTS (jLabel2) ---
+        try (java.sql.PreparedStatement pst = con.prepareStatement(queryClients);
+             java.sql.ResultSet rs = pst.executeQuery()) {
+            if (rs.next()) {
+                int count = rs.getInt("total");
+                jLabel2.setText(String.valueOf(count));
+            }
+        }
+
+        // --- COUNT ORDERS (jLabel3) ---
+        try (java.sql.PreparedStatement pst = con.prepareStatement(queryOrders);
+             java.sql.ResultSet rs = pst.executeQuery()) {
+            if (rs.next()) {
+                int count = rs.getInt("total");
+                jLabel3.setText(String.valueOf(count));
+            }
+        }
+
+        // --- COUNT DELIVERY AGENTS (jLabel4) ---
+        try (java.sql.PreparedStatement pst = con.prepareStatement(queryAgents);
+             java.sql.ResultSet rs = pst.executeQuery()) {
+            if (rs.next()) {
+                int count = rs.getInt("total");
+                jLabel4.setText(String.valueOf(count));
+            }
+        }
+
+        System.out.println("Dashboard stats updated successfully.");
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, 
+            "Error updating dashboard metrics: " + e.getMessage(), 
+            "Database Error", 
+            javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -195,9 +449,16 @@ public class DashBoard extends javax.swing.JFrame {
     private javax.swing.JButton Clients;
     private javax.swing.JButton Products;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel report;
     // End of variables declaration//GEN-END:variables
 }

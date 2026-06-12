@@ -4,6 +4,8 @@
  */
 package GUI;
 
+import code.DBConnect;
+
 /**
  *
  * @author workspace2
@@ -28,243 +30,457 @@ public class Orders extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        jTabbedPane1 = new javax.swing.JTabbedPane();
+        jPanel2 = new javax.swing.JPanel();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        Clientnamecombo = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        Productnamecombo = new javax.swing.JComboBox<>();
+        proquanspineer = new javax.swing.JSpinner();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
+        Pricedis = new javax.swing.JLabel();
+        caltotal = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
         jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
-        jTextField6 = new javax.swing.JTextField();
-        jTextField7 = new javax.swing.JTextField();
-        jButton7 = new javax.swing.JButton();
-        jButton8 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setLayout(null);
+        jPanel2.setLayout(null);
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton1.setText("Inventory Logs ");
+        jPanel4.setLayout(null);
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel2.setText("Create Orders");
+        jPanel4.add(jLabel2);
+        jLabel2.setBounds(451, 6, 170, 39);
+
+        Clientnamecombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel4.add(Clientnamecombo);
+        Clientnamecombo.setBounds(100, 80, 170, 22);
+
+        jLabel3.setText("Client Name");
+        jPanel4.add(jLabel3);
+        jLabel3.setBounds(100, 50, 100, 16);
+
+        Productnamecombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "NULL" }));
+        jPanel4.add(Productnamecombo);
+        Productnamecombo.setBounds(410, 180, 260, 22);
+        jPanel4.add(proquanspineer);
+        proquanspineer.setBounds(790, 180, 64, 30);
+
+        jLabel10.setText("Product 1");
+        jPanel4.add(jLabel10);
+        jLabel10.setBounds(320, 180, 80, 16);
+
+        jLabel12.setText("Price");
+        jPanel4.add(jLabel12);
+        jLabel12.setBounds(710, 140, 50, 30);
+
+        jLabel13.setText("Quantity");
+        jPanel4.add(jLabel13);
+        jLabel13.setBounds(800, 140, 60, 20);
+
+        jButton1.setText("Calculate Total Amount");
         jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel1.add(jButton1);
-        jButton1.setBounds(80, 500, 170, 50);
+        jPanel4.add(jButton1);
+        jButton1.setBounds(410, 230, 160, 40);
+        jPanel4.add(Pricedis);
+        Pricedis.setBounds(700, 180, 60, 30);
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton2.setText("Products");
+        caltotal.setText("rgfrgfgfg");
+        jPanel4.add(caltotal);
+        caltotal.setBounds(590, 240, 100, 30);
+
+        jButton2.setText("Order Confirm");
         jButton2.addActionListener(this::jButton2ActionPerformed);
-        jPanel1.add(jButton2);
-        jButton2.setBounds(80, 100, 170, 50);
+        jPanel4.add(jButton2);
+        jButton2.setBounds(610, 300, 120, 30);
 
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton3.setText("Clients ");
+        jButton3.setText("Start");
         jButton3.addActionListener(this::jButton3ActionPerformed);
-        jPanel1.add(jButton3);
-        jButton3.setBounds(80, 180, 170, 50);
+        jPanel4.add(jButton3);
+        jButton3.setBounds(880, 20, 100, 50);
 
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton4.setText("Delivery Agents ");
+        jButton4.setText("Refresh");
         jButton4.addActionListener(this::jButton4ActionPerformed);
-        jPanel1.add(jButton4);
-        jButton4.setBounds(80, 260, 180, 50);
+        jPanel4.add(jButton4);
+        jButton4.setBounds(880, 180, 72, 23);
 
-        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton5.setText("Orders ");
+        jPanel2.add(jPanel4);
+        jPanel4.setBounds(10, 10, 1100, 690);
+
+        jTabbedPane1.addTab("Main ", jPanel2);
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "order_id", "client_id", "product_id", "quantity", "total_price"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        jButton5.setText("Get Full Data");
         jButton5.addActionListener(this::jButton5ActionPerformed);
-        jPanel1.add(jButton5);
-        jButton5.setBounds(80, 340, 170, 50);
 
-        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton6.setText("Order Items ");
-        jButton6.addActionListener(this::jButton6ActionPerformed);
-        jPanel1.add(jButton6);
-        jButton6.setBounds(80, 420, 170, 50);
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(55, 55, 55)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 617, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(127, 127, 127)
+                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(173, Short.MAX_VALUE))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(101, 101, 101)
+                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(170, Short.MAX_VALUE))
+        );
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel1.setText("Orders");
-        jPanel1.add(jLabel1);
-        jLabel1.setBounds(600, 20, 150, 50);
-
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
-        jLabel3.setText("Order ID ");
-        jPanel1.add(jLabel3);
-        jLabel3.setBounds(330, 110, 90, 30);
-
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
-        jLabel4.setText("Client ID");
-        jPanel1.add(jLabel4);
-        jLabel4.setBounds(330, 150, 130, 30);
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
-        jLabel5.setText("Agent ID");
-        jPanel1.add(jLabel5);
-        jLabel5.setBounds(330, 190, 140, 30);
-
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
-        jLabel6.setText("Order Date");
-        jPanel1.add(jLabel6);
-        jLabel6.setBounds(330, 230, 100, 30);
-
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
-        jLabel7.setText("Total Amount");
-        jPanel1.add(jLabel7);
-        jLabel7.setBounds(330, 270, 110, 30);
-
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
-        jLabel8.setText("Delivery Status ");
-        jPanel1.add(jLabel8);
-        jLabel8.setBounds(330, 310, 120, 30);
-
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
-        jPanel1.add(jTextField2);
-        jTextField2.setBounds(500, 110, 370, 30);
-
-        jTextField3.addActionListener(this::jTextField3ActionPerformed);
-        jPanel1.add(jTextField3);
-        jTextField3.setBounds(500, 150, 370, 30);
-
-        jTextField4.addActionListener(this::jTextField4ActionPerformed);
-        jPanel1.add(jTextField4);
-        jTextField4.setBounds(500, 190, 370, 30);
-
-        jTextField5.addActionListener(this::jTextField5ActionPerformed);
-        jPanel1.add(jTextField5);
-        jTextField5.setBounds(500, 230, 370, 30);
-
-        jTextField6.addActionListener(this::jTextField6ActionPerformed);
-        jPanel1.add(jTextField6);
-        jTextField6.setBounds(500, 270, 370, 30);
-
-        jTextField7.addActionListener(this::jTextField7ActionPerformed);
-        jPanel1.add(jTextField7);
-        jTextField7.setBounds(500, 310, 370, 30);
-
-        jButton7.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton7.setText("Close");
-        jButton7.addActionListener(this::jButton7ActionPerformed);
-        jPanel1.add(jButton7);
-        jButton7.setBounds(610, 370, 120, 40);
-
-        jButton8.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton8.setText("Submit");
-        jPanel1.add(jButton8);
-        jButton8.setBounds(750, 370, 120, 40);
+        jTabbedPane1.addTab("Manamengent", jPanel3);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1100, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(jTabbedPane1, javax.swing.GroupLayout.Alignment.TRAILING)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 630, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(jTabbedPane1, javax.swing.GroupLayout.Alignment.TRAILING)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       // 1. Create an instance of products =====================================================================================
-    InventoryLogs nextScreen = new InventoryLogs(); 
-    
-    // 2. Make HomeScreen_1 appear on the screen
-    nextScreen.setVisible(true);
-    
-    // 3. Close the current screen====================================================================================================
-    this.dispose();
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // 1. Create an instance of products =====================================================================================
-    Products nextScreen = new Products(); 
-    
-    // 2. Make HomeScreen_1 appear on the screen
-    nextScreen.setVisible(true);
-    
-    // 3. Close the current screen====================================================================================================
-    this.dispose();
-    }//GEN-LAST:event_jButton2ActionPerformed
-
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-         // 1. Create an instance of products =====================================================================================
-    Clients nextScreen = new Clients(); 
+                                                        
     
-    // 2. Make HomeScreen_1 appear on the screen
-    nextScreen.setVisible(true);
+    // 1. Clear existing items to avoid duplicates
+    Clientnamecombo.removeAllItems();
+    Productnamecombo.removeAllItems();
     
-    // 3. Close the current screen====================================================================================================
-    this.dispose();
+    String clientQuery = "SELECT c_business_name FROM clients";
+    String productQuery = "SELECT name FROM products";
+
+    try (java.sql.Connection con = DBConnect.getConnection()) {
+        
+        // 2. Load Client Names
+        try (java.sql.PreparedStatement pstClient = con.prepareStatement(clientQuery);
+             java.sql.ResultSet rsClient = pstClient.executeQuery()) {
+            while (rsClient.next()) {
+                Clientnamecombo.addItem(rsClient.getString("c_business_name"));
+            }
+        }
+        
+        // 3. Load Product Names
+        try (java.sql.PreparedStatement pstProduct = con.prepareStatement(productQuery);
+             java.sql.ResultSet rsProduct = pstProduct.executeQuery()) {
+            while (rsProduct.next()) {
+                Productnamecombo.addItem(rsProduct.getString("name"));
+            }
+        }
+        
+        // Set dropdowns to unselected by default
+        Clientnamecombo.setSelectedIndex(-1);
+        Productnamecombo.setSelectedIndex(-1);
+        Pricedis.setText("0.00");
+        
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Error loading order setup: " + e.getMessage(), "Database Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-         // 1. Create an instance of products =====================================================================================
-    DeliveryAgents nextScreen = new DeliveryAgents(); 
+                                                         
     
-    // 2. Make HomeScreen_1 appear on the screen
-    nextScreen.setVisible(true);
+    // 1. Check if a product is actually selected right now
+    if (Productnamecombo.getSelectedItem() == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a product from the dropdown list first.", "No Product Selected", javax.swing.JOptionPane.WARNING_MESSAGE);
+        Pricedis.setText("0.00");
+        return;
+    }
+
+    // 2. Get the selected product name
+    String selectedProduct = Productnamecombo.getSelectedItem().toString().trim();
     
-    // 3. Close the current screen====================================================================================================
-    this.dispose();
+    // 3. Query the database to get the latest price and stock
+    String query = "SELECT price, quantity_on_hand FROM products WHERE name = ?";
+
+    try (java.sql.Connection con = DBConnect.getConnection();
+         java.sql.PreparedStatement pst = con.prepareStatement(query)) {
+        
+        pst.setString(1, selectedProduct);
+        
+        try (java.sql.ResultSet rs = pst.executeQuery()) {
+            if (rs.next()) {
+                float price = rs.getFloat("price");
+                int stockAvailable = rs.getInt("quantity_on_hand");
+
+                // 4. Update the Price Label
+                Pricedis.setText(String.format("%.2f", price));
+
+                // 5. Update the Spinner restrictions based on fresh stock data
+                int currentVal = 1;
+                if (stockAvailable <= 0) {
+                    currentVal = 0;
+                    javax.swing.JOptionPane.showMessageDialog(this, "Alert: This product just went out of stock!", "Stock Alert", javax.swing.JOptionPane.WARNING_MESSAGE);
+                }
+
+                // Apply the strict max limit rule to the spinner model
+                javax.swing.SpinnerNumberModel model = new javax.swing.SpinnerNumberModel(
+                    currentVal,         // starting value
+                    0,                  // minimum value
+                    stockAvailable,     // MAXIMUM value limit (Stops at 5, etc.)
+                    1                   // steps
+                );
+                
+                proquanspineer.setModel(model);
+                
+                System.out.println("Refreshed data for " + selectedProduct + ". Current Stock: " + stockAvailable);
+                
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "The selected product could not be found in the database.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Database Error during refresh: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
     }//GEN-LAST:event_jButton4ActionPerformed
 
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+                                                     
+    
+    // 1. UI Validation: Make sure inputs are selected
+    if (Clientnamecombo.getSelectedItem() == null || Productnamecombo.getSelectedItem() == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select both a client and a product!", "Validation Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    String selectedClient = Clientnamecombo.getSelectedItem().toString().trim();
+    String selectedProduct = Productnamecombo.getSelectedItem().toString().trim();
+    int orderedQuantity = ((Number) proquanspineer.getValue()).intValue();
+    
+    // Parse the total amount from your label text safely
+    float totalAmount = 0;
+    try {
+        totalAmount = Float.parseFloat(caltotal.getText().trim());
+    } catch (NumberFormatException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please calculate the total amount first!", "Validation Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    if (orderedQuantity <= 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Quantity must be greater than 0!", "Validation Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    // 2. Database Lookup IDs & Insert Order Queries
+    String getClientIdQuery = "SELECT c_id FROM clients WHERE c_business_name = ?";
+    String getProductIdQuery = "SELECT product_id, quantity_on_hand FROM products WHERE name = ?";
+    
+    // NOTE: Change these column names to match your true order table schema if necessary!
+    String insertOrderQuery = "INSERT INTO order_card (client_id, product_id, quantity, total_price) VALUES (?, ?, ?, ?)";
+    String updateStockQuery = "UPDATE products SET quantity_on_hand = quantity_on_hand - ? WHERE product_id = ?";
+
+    try (java.sql.Connection con = DBConnect.getConnection()) {
+        con.setAutoCommit(false); // Start a database transaction for safety
+
+        int clientId = -1;
+        int productId = -1;
+        int currentStock = 0;
+
+        // --- STEP A: FETCH CLIENT ID ---
+        try (java.sql.PreparedStatement pstClient = con.prepareStatement(getClientIdQuery)) {
+            pstClient.setString(1, selectedClient);
+            try (java.sql.ResultSet rsClient = pstClient.executeQuery()) {
+                if (rsClient.next()) {
+                    clientId = rsClient.getInt("c_id");
+                }
+            }
+        }
+
+        // --- STEP B: FETCH PRODUCT ID & CURRENT STOCK ---
+        try (java.sql.PreparedStatement pstProduct = con.prepareStatement(getProductIdQuery)) {
+            pstProduct.setString(1, selectedProduct);
+            try (java.sql.ResultSet rsProduct = pstProduct.executeQuery()) {
+                if (rsProduct.next()) {
+                    productId = rsProduct.getInt("product_id");
+                    currentStock = rsProduct.getInt("quantity_on_hand");
+                }
+            }
+        }
+
+        // Double-check stock validation one last time
+        if (orderedQuantity > currentStock) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Sorry, insufficient stock available in inventory!", "Stock Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            con.rollback();
+            return;
+        }
+
+        // --- STEP C: INSERT INTO ORDER_CARD ---
+        try (java.sql.PreparedStatement pstOrder = con.prepareStatement(insertOrderQuery)) {
+            pstOrder.setInt(1, clientId);
+            pstOrder.setInt(2, productId);
+            pstOrder.setInt(3, orderedQuantity);
+            pstOrder.setFloat(4, totalAmount);
+            pstOrder.executeUpdate();
+        }
+
+        // --- STEP D: DEDUCT STOCK FROM PRODUCTS INVENTORY ---
+        try (java.sql.PreparedStatement pstStock = con.prepareStatement(updateStockQuery)) {
+            pstStock.setInt(1, orderedQuantity);
+            pstStock.setInt(2, productId);
+            pstStock.executeUpdate();
+        }
+
+        // Everything succeeded! Save changes to the database
+        con.commit(); 
+        javax.swing.JOptionPane.showMessageDialog(this, "Order placed successfully! Inventory updated.", "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+        // 3. Reset form fields for the next transaction
+        Clientnamecombo.setSelectedIndex(-1);
+        Productnamecombo.setSelectedIndex(-1);
+        proquanspineer.setValue(1);
+        Pricedis.setText("0.00");
+        caltotal.setText("0.00");
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Database Error processing order: " + e.getMessage(), "Database Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+                                                      
+    
+    // 1. Validation: Ensure a product is selected
+    if (Productnamecombo.getSelectedItem() == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a product first!", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    String selectedProduct = Productnamecombo.getSelectedItem().toString().trim();
+    
+    // 2. Extract the quantity from your spinner safely
+    int requestedQuantity = ((Number) proquanspineer.getValue()).intValue();
+    
+    if (requestedQuantity <= 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please select a quantity greater than 0.", "Validation Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+        caltotal.setText("0.00");
+        return;
+    }
+
+    // 3. Connect to the database to check live stock and price
+    String query = "SELECT price, quantity_on_hand FROM products WHERE name = ?";
+
+    try (java.sql.Connection con = DBConnect.getConnection();
+         java.sql.PreparedStatement pst = con.prepareStatement(query)) {
+        
+        pst.setString(1, selectedProduct);
+        
+        try (java.sql.ResultSet rs = pst.executeQuery()) {
+            if (rs.next()) {
+                float unitPrice = rs.getFloat("price");
+                int actualStockInDB = rs.getInt("quantity_on_hand");
+
+                // 4. THE STOCK VALIDATION CHECK
+                if (requestedQuantity > actualStockInDB) {
+                    // Show your custom sorry message if they try to buy too many items
+                    javax.swing.JOptionPane.showMessageDialog(this, 
+                        "Not having maximum product and this quantity we have sorry and try reduce the quantity.\n" +
+                        "Available stock right now: " + actualStockInDB, 
+                        "Inventory Shortage", 
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                    
+                    // Automatically correct their spinner down to the maximum allowed stock
+                    proquanspineer.setValue(actualStockInDB);
+                    caltotal.setText("0.00");
+                    return; 
+                }
+
+                // 5. SUCCESS: Calculate total amount ($Price \times Quantity$)
+                float totalAmount = unitPrice * requestedQuantity;
+
+                // 6. Display the calculated total in your caltotal label
+                caltotal.setText(String.format("%.2f", totalAmount));
+                
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Product data could not be verified.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Database Error during calculation: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
+                                                       
+    
+    // 1. Get your JTable's data model and wipe existing rows clean
+    javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) jTable1.getModel();
+    model.setRowCount(0); 
+
+    // 2. SQL query targeting your order table structure
+    String query = "SELECT order_id, client_id, product_id, quantity, total_price FROM order_card";
+
+    try (java.sql.Connection con = DBConnect.getConnection();
+         java.sql.PreparedStatement pst = con.prepareStatement(query);
+         java.sql.ResultSet rs = pst.executeQuery()) {
+
+        // 3. Loop through your logs records database row by row
+        while (rs.next()) {
+            int orderId = rs.getInt("order_id");
+            int clientId = rs.getInt("client_id");
+            int productId = rs.getInt("product_id");
+            int quantity = rs.getInt("quantity");
+            float totalPrice = rs.getFloat("total_price");
+
+            // 4. Arrange row array data precisely matching your UI sequence
+            Object[] rowData = { orderId, clientId, productId, quantity, totalPrice };
+            
+            // Add the row to visually update the UI grid
+            model.addRow(rowData);
+        }
+
+        System.out.println("Order book loaded completely into UI view.");
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, 
+            "Error loading order records: " + e.getMessage(), 
+            "Database Error", 
+            javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
     }//GEN-LAST:event_jButton5ActionPerformed
-
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-         // 1. Create an instance of products =====================================================================================
-    OrderItems nextScreen = new OrderItems(); 
-    
-    // 2. Make HomeScreen_1 appear on the screen
-    nextScreen.setVisible(true);
-    
-    // 3. Close the current screen====================================================================================================
-    this.dispose();
-    }//GEN-LAST:event_jButton6ActionPerformed
-
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
-
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
-
-    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField4ActionPerformed
-
-    private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField5ActionPerformed
-
-    private void jTextField6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField6ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField6ActionPerformed
-
-    private void jTextField7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField7ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField7ActionPerformed
-
-    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton7ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -292,27 +508,26 @@ public class Orders extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> Clientnamecombo;
+    private javax.swing.JLabel Pricedis;
+    private javax.swing.JComboBox<String> Productnamecombo;
+    private javax.swing.JLabel caltotal;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton8;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
-    private javax.swing.JTextField jTextField7;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JSpinner proquanspineer;
     // End of variables declaration//GEN-END:variables
 }
